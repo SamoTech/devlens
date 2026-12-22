@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   security-events: read
 
 jobs:
@@ -71,6 +71,9 @@ jobs:
           print(f"Live DevLens integration passed: {score}/100")
 
   readme-persistence:
+    permissions:
+      contents: write
+      security-events: read
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
